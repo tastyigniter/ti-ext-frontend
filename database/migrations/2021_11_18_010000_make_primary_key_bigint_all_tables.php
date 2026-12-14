@@ -22,6 +22,4 @@ return new class extends Migration
             $table->unsignedBigInteger('id', true)->change();
         });
     }
-
-    public function down(): void {}
 };

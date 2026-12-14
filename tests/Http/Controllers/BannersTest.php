@@ -89,8 +89,8 @@ it('requires alt text and a click url for an image banner', function(): void {
             'X-Requested-With' => 'XMLHttpRequest',
             'X-IGNITER-REQUEST-HANDLER' => 'onSave',
         ])
-        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.click_url.0', fn($message) => str_contains($message, 'required'))
-        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.alt_text.0', fn($message) => str_contains($message, 'required'));
+        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.click_url.0', fn($message): bool => str_contains($message, 'required'))
+        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.alt_text.0', fn($message): bool => str_contains($message, 'required'));
 
     expect(Banner::where('name', 'Image Banner')->exists())->toBeFalse();
 });
