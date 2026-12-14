@@ -49,7 +49,7 @@ it('creates banner', function(): void {
             'X-IGNITER-REQUEST-HANDLER' => 'onSave',
         ]);
 
-    expect(Banner::where('name', 'Created Banner')->exists())->toBeTrue();
+    expect(Banner::firstWhere('name', 'Created Banner')->type)->toBe('image');
 });
 
 it('creates a custom code banner without alt text or a click url', function(): void {

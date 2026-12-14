@@ -40,6 +40,13 @@ class Banner extends Model
      */
     protected $primaryKey = 'banner_id';
 
+    /**
+     * The type is only offered once the banner exists: new banners start as an image banner, the form's default.
+     */
+    protected $attributes = [
+        'type' => 'image',
+    ];
+
     protected $fillable = ['name', 'code', 'type', 'click_url', 'language_id', 'alt_text', 'image_code', 'custom_code', 'status'];
 
     public $relation = [
