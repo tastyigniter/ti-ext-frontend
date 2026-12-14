@@ -35,7 +35,9 @@ class Subscriber extends Model
         /** @var static $subscribe */
         $subscribe = self::firstOrCreate($data);
 
-        if ($listId && MailchimpSettings::isConfigured()) {
+        // Forms that pass no list (the footer newsletter) use the list from the Mailchimp settings
+        $listId = $listId ?: (string)MailchimpSettings::get('list_id');
+        if ($listId !== '' && MailchimpSettings::isConfigured()) {
             $subscribe->subscribeToMailchimp($listId);
         }
 
