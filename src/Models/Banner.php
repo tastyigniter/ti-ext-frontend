@@ -8,6 +8,8 @@ use Igniter\Flame\Database\Model;
 use Igniter\Main\Helpers\ImageHelper;
 use Igniter\System\Models\Concerns\Switchable;
 use Igniter\System\Models\Language;
+use Illuminate\Database\Eloquent\Attributes\Fillable;
+use Illuminate\Database\Eloquent\Attributes\Table;
 
 /**
  * Banners Model Class
@@ -26,19 +28,11 @@ use Igniter\System\Models\Language;
  * @method static Banner create(array $attributes = [])
  * @mixin Model
  */
+#[Fillable(['name', 'code', 'type', 'click_url', 'language_id', 'alt_text', 'image_code', 'custom_code', 'status'])]
+#[Table(name: 'igniter_frontend_banners', key: 'banner_id')]
 class Banner extends Model
 {
     use Switchable;
-
-    /**
-     * @var string The database table name
-     */
-    protected $table = 'igniter_frontend_banners';
-
-    /**
-     * @var string The database table primary key
-     */
-    protected $primaryKey = 'banner_id';
 
     /**
      * The type is only offered once the banner exists: new banners start as an image banner, the form's default.
@@ -47,18 +41,10 @@ class Banner extends Model
         'type' => 'image',
     ];
 
-    protected $fillable = ['name', 'code', 'type', 'click_url', 'language_id', 'alt_text', 'image_code', 'custom_code', 'status'];
-
     public $relation = [
         'belongsTo' => [
             'language' => Language::class,
         ],
-    ];
-
-    protected $casts = [
-        'image_code' => 'array',
-        'language_id' => 'integer',
-        'status' => 'boolean',
     ];
 
     //
@@ -123,6 +109,15 @@ class Banner extends Model
             'name' => basename($file_path),
             'path' => $file_path,
             'url' => ImageHelper::resize($file_path, $width, $height),
+        ];
+    }
+
+    protected function casts(): array
+    {
+        return [
+            'image_code' => 'array',
+            'language_id' => 'integer',
+            'status' => 'boolean',
         ];
     }
 }

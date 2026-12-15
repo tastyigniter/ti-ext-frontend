@@ -92,8 +92,8 @@ return new class extends Migration
 
             $media->save();
             $model->media()->save($media);
-        } catch (Exception $ex) {
-            Log::error($ex->getMessage());
+        } catch (Exception $exception) {
+            Log::error($exception->getMessage());
         }
     }
 };
