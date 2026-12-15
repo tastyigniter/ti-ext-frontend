@@ -8,6 +8,7 @@ use Igniter\Flame\Database\Attach\HasMedia;
 use Igniter\Flame\Database\Attach\Media;
 use Igniter\Flame\Database\Model;
 use Igniter\Flame\Database\Traits\Validation;
+use Illuminate\Database\Eloquent\Attributes\Unguarded;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Carbon;
 use Override;
@@ -26,14 +27,13 @@ use Override;
  * @property-read int|null $media_count
  * @mixin Model
  */
+#[Unguarded]
 class Slider extends Model
 {
     use HasMedia;
     use Validation;
 
     public $table = 'igniter_frontend_sliders';
-
-    protected $guarded = [];
 
     public $timestamps = true;
 

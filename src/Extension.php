@@ -23,6 +23,7 @@ class Extension extends BaseExtension
     #[Override]
     public function register(): void
     {
+        parent::register();
         $this->registerReCaptcha();
 
         $this->app->singleton(MailChimp::class, fn(): MailChimp => new MailChimp(MailchimpSettings::getApiKey()));

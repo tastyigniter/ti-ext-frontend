@@ -49,7 +49,50 @@ it('creates banner', function(): void {
             'X-IGNITER-REQUEST-HANDLER' => 'onSave',
         ]);
 
-    expect(Banner::where('name', 'Created Banner')->exists())->toBeTrue();
+    expect(Banner::firstWhere('name', 'Created Banner')->type)->toBe('image');
+});
+
+it('creates a custom code banner without alt text or a click url', function(): void {
+    actingAsSuperUser()
+        ->post(route('igniter.frontend.banners', ['slug' => 'create']), [
+            'Banner' => [
+                'name' => 'Custom Banner',
+                'code' => 'custom-banner',
+                'type' => 'custom',
+                'custom_code' => '<h1>Custom Banner</h1>',
+                'click_url' => '',
+                'alt_text' => '',
+                'language_id' => 1,
+                'status' => 1,
+            ],
+        ], [
+            'X-Requested-With' => 'XMLHttpRequest',
+            'X-IGNITER-REQUEST-HANDLER' => 'onSave',
+        ]);
+
+    expect(Banner::where('name', 'Custom Banner')->exists())->toBeTrue();
+});
+
+it('requires alt text and a click url for an image banner', function(): void {
+    actingAsSuperUser()
+        ->post(route('igniter.frontend.banners', ['slug' => 'create']), [
+            'Banner' => [
+                'name' => 'Image Banner',
+                'code' => 'image-banner',
+                'type' => 'image',
+                'click_url' => '',
+                'alt_text' => '',
+                'language_id' => 1,
+                'status' => 1,
+            ],
+        ], [
+            'X-Requested-With' => 'XMLHttpRequest',
+            'X-IGNITER-REQUEST-HANDLER' => 'onSave',
+        ])
+        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.click_url.0', fn($message): bool => str_contains($message, 'required'))
+        ->assertJsonPath('X_IGNITER_ERROR_FIELDS.alt_text.0', fn($message): bool => str_contains($message, 'required'));
+
+    expect(Banner::where('name', 'Image Banner')->exists())->toBeFalse();
 });
 
 it('updates banner', function(): void {

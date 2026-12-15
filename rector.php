@@ -2,11 +2,10 @@
 
 declare(strict_types=1);
 
-use Rector\CodingStyle\Rector\Catch_\CatchExceptionNameMatchingTypeRector;
-use Rector\CodingStyle\Rector\ClassMethod\NewlineBeforeNewAssignSetRector;
 use Rector\Config\RectorConfig;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
+use RectorLaravel\Rector\ClassMethod\MigrateToSimplifiedAttributeRector;
 
 return RectorConfig::configure()
     ->withPhpSets(php83: true)
@@ -24,8 +23,7 @@ return RectorConfig::configure()
         typeDeclarations: true,
     )
     ->withSkip([
-        CatchExceptionNameMatchingTypeRector::class,
+        MigrateToSimplifiedAttributeRector::class,
         ReturnTypeFromStrictNewArrayRector::class,
         ReturnNeverTypeRector::class,
-        NewlineBeforeNewAssignSetRector::class,
     ]);

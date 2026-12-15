@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace Igniter\Frontend\Tests\Models;
 
+use DrewM\MailChimp\MailChimp;
 use Igniter\Frontend\Models\MailchimpSettings;
 use Igniter\Frontend\Models\Subscriber;
 use Illuminate\Support\Facades\Event;
+use Mockery;
 
 it('subscribes an email to the database', function(): void {
     Event::fake();
@@ -30,6 +32,20 @@ it('subscribes to Mailchimp when listId is provided and configured', function():
     Subscriber::subscribe($email, $listId);
 
     Event::assertDispatched('igniter.frontend.subscribed');
+});
+
+it('subscribes to the Mailchimp list from the settings when no list is given', function(): void {
+    MailchimpSettings::set([
+        'api_key' => 'some-api-key',
+        'list_id' => 'settings-list-id',
+    ]);
+    $mailchimp = Mockery::mock(MailChimp::class);
+    $mailchimp->shouldReceive('post')->once()
+        ->with('lists/settings-list-id/members', Mockery::on(fn(array $data): bool => $data['email_address'] === 'email@example.com'))
+        ->andReturn(['status' => 'subscribed']);
+    app()->instance(MailChimp::class, $mailchimp);
+
+    Subscriber::subscribe('email@example.com');
 });
 
 it('configures subscriber model correctly', function(): void {
