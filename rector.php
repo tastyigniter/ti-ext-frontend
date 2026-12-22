@@ -5,7 +5,10 @@ declare(strict_types=1);
 use Rector\Config\RectorConfig;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnNeverTypeRector;
 use Rector\TypeDeclaration\Rector\ClassMethod\ReturnTypeFromStrictNewArrayRector;
+use RectorLaravel\Rector\Class_\AddExtendsAnnotationToModelFactoriesRector;
+use RectorLaravel\Rector\Class_\PropertyDeferToDeferrableProviderToRector;
 use RectorLaravel\Rector\ClassMethod\MigrateToSimplifiedAttributeRector;
+use RectorLaravel\Rector\ClassMethod\ScopeNamedClassMethodToScopeAttributedClassMethodRector;
 
 return RectorConfig::configure()
     ->withPhpSets(php83: true)
@@ -15,7 +18,7 @@ return RectorConfig::configure()
         __DIR__.'/tests',
     ])
     ->withImportNames()
-    ->withComposerBased(laravel: true)
+    ->withComposerBased(laravel: true, pest: true)
     ->withPreparedSets(
         deadCode: true,
         codeQuality: true,
@@ -23,6 +26,9 @@ return RectorConfig::configure()
         typeDeclarations: true,
     )
     ->withSkip([
+        PropertyDeferToDeferrableProviderToRector::class,
+        AddExtendsAnnotationToModelFactoriesRector::class,
+        ScopeNamedClassMethodToScopeAttributedClassMethodRector::class,
         MigrateToSimplifiedAttributeRector::class,
         ReturnTypeFromStrictNewArrayRector::class,
         ReturnNeverTypeRector::class,

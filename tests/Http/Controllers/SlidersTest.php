@@ -19,7 +19,7 @@ it('loads create slider page', function(): void {
 });
 
 it('loads edit slider page', function(): void {
-    $slider = Slider::create();
+    $slider = Slider::create(['name' => 'Test Slider', 'code' => 'test-slider']);
 
     actingAsSuperUser()
         ->get(route('igniter.frontend.sliders', ['slug' => 'edit/'.$slider->getKey()]))
@@ -27,7 +27,7 @@ it('loads edit slider page', function(): void {
 });
 
 it('loads slider preview page', function(): void {
-    $slider = Slider::create();
+    $slider = Slider::create(['name' => 'Test Slider', 'code' => 'test-slider']);
 
     actingAsSuperUser()
         ->get(route('igniter.frontend.sliders', ['slug' => 'preview/'.$slider->getKey()]))
@@ -53,7 +53,7 @@ it('creates slider', function(): void {
 });
 
 it('updates slider', function(): void {
-    $slider = Slider::create();
+    $slider = Slider::create(['name' => 'Test Slider', 'code' => 'test-slider']);
 
     actingAsSuperUser()
         ->post(route('igniter.frontend.sliders', ['slug' => 'edit/'.$slider->getKey()]), [
@@ -73,7 +73,7 @@ it('updates slider', function(): void {
 });
 
 it('deletes slider', function(): void {
-    $slider = Slider::create();
+    $slider = Slider::create(['name' => 'Test Slider', 'code' => 'test-slider']);
 
     actingAsSuperUser()
         ->post(route('igniter.frontend.sliders', ['slug' => 'edit/'.$slider->getKey()]), [], [
