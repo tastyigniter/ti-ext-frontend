@@ -100,7 +100,8 @@ class Extension extends BaseExtension
 
     protected function registerReCaptcha()
     {
-        $this->app->singleton('recaptcha', fn($app): ReCaptcha => new ReCaptcha(CaptchaSettings::getApiSecretKey(), CaptchaSettings::getVersion()));
+        // Scoped: it holds the captcha settings, which may change while a worker runs.
+        $this->app->scoped('recaptcha', fn($app): ReCaptcha => new ReCaptcha(CaptchaSettings::getApiSecretKey(), CaptchaSettings::getVersion()));
     }
 
     /**
@@ -108,6 +109,9 @@ class Extension extends BaseExtension
      */
     protected function addCaptchaValidationRule()
     {
-        Validator::extendImplicit('recaptcha', fn($attribute, $value, $parameters, $validator) => app('recaptcha')->verifyResponse($value), lang('igniter.frontend::default.captcha.error_recaptcha'));
+        // Registered with the translation key and translated when the message is shown: this runs
+        // once per long-running worker, so translating here would fix the message's language.
+        Validator::extendImplicit('recaptcha', fn($attribute, $value, $parameters, $validator) => app('recaptcha')->verifyResponse($value), 'igniter.frontend::default.captcha.error_recaptcha');
+        Validator::replacer('recaptcha', fn(string $message): string => lang($message));
     }
 }
