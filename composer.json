@@ -10,8 +10,8 @@
         }
     ],
     "require": {
-        "tastyigniter/core": "^v4.0",
-        "tastyigniter/ti-ext-cart": "^v4.0",
+        "tastyigniter/core": "5.x-dev as 5.0",
+        "tastyigniter/ti-ext-cart": "5.x-dev as 5.0",
         "drewm/mailchimp-api": "^2.4"
     },
     "require-dev": {
